@@ -7,7 +7,7 @@
 const PT = {
   menuOpen: 'Abrir menu lateral',
   portraitAlt: 'Foto de Ron Williams Viera',
-  heroIntro: 'Eu desenho e entrego produtos inteligentes com IA aplicada, automação e arquitetura de software para gerar impacto real no negócio.',
+  heroIntro: 'Transformo problemas de negócio em sistemas de LLM & RAG em produção — com IA aplicada, automação e engenharia de software sólida que gera impacto real no negócio.',
   location: 'São Paulo, Brasil · Remoto',
   navPositioning: 'Posicionamento',
   navExpertise: 'Especialidades',
@@ -106,6 +106,9 @@ const PT = {
   bStatSec: 'Testes de segurança',
   bStatSvc: 'Serviços',
 
+  obsTag: 'Entregue · GitHub público · CI/CD',
+  obsP: 'Serviço de RAG de produção, provider-agnóstico, construído do zero: harness de avaliação (hit rate, MRR, faithfulness), observabilidade por requisição (latência, tokens, custo) e um router agêntico (buscar vs. responder direto) — com suíte de testes e CI/CD publicando imagem Docker.',
+
   inProgressGithub: 'Em andamento · GitHub público',
   c1P: 'Chatbot com RAG para respostas contextualizadas com foco em cenários de atendimento e suporte.',
   c2P: 'Captura automatizada de dados com apoio de IA e saída estruturada para JSON e planilhas.',
@@ -125,13 +128,13 @@ const PT = {
   expEyebrow: 'Experiências',
   expH3: 'Trajetória em software e IA aplicada',
   xp1Time: '2024 - Atual',
-  xp1P: 'Desenvolvimento de sistemas com Python, React e AWS, integrações por API, autenticação, dashboards e automação para o time contábil.',
+  xp1P: 'Construção de sistemas de IA em produção para o time contábil — serviços de LLM/RAG, um pipeline de análise de documentos no Google Vertex AI, um modelo preditivo de classificação e automação — com Python, FastAPI e AWS.',
   xp2P: 'Evolução de site e landing pages com foco em performance, aquisição e análise de campanhas conectadas aos objetivos de negócio.',
 
   ctEyebrow: 'Contato',
   ctH3: 'Disponível para projetos remotos e consultoria em IA aplicada.',
 
-  metaDescription: 'Portfólio de Ron Williams Viera, AI Engineer e Full Stack Developer especializado em automação inteligente, plataformas escaláveis e IA aplicada a negócios.',
+  metaDescription: 'Portfólio de Ron Williams Viera, AI Engineer que constrói sistemas de LLM & RAG em produção — com avaliação, observabilidade e IA aplicada a negócios. Python · FastAPI · FAISS · AWS.',
 };
 
 const original = { text: {}, html: {}, attr: {} };
