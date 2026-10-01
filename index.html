@@ -276,6 +276,45 @@
 
           <article class="featured-project">
             <div>
+              <p class="tag" data-i18n="obsTag">Featured project · Public code · CI/CD</p>
+              <h4 data-i18n="obsH4">Observable RAG · A production RAG service built as architecture, not a demo</h4>
+              <p data-i18n="obsP1">
+                A LangGraph state machine orchestrates every request: an input
+                guard blocks prompt injection before any model call, a router
+                decides between retrieval and a direct answer on a cheaper
+                model, hybrid search fuses FAISS and BM25 with RRF, and an
+                output guard rejects any answer that cites a chunk that was
+                never retrieved.
+              </p>
+              <p data-i18n="obsP2">
+                Every request emits a structured trace — route, latency per
+                step, tokens, cost per call, prompt version, and guardrail
+                flags — so you can rebuild why an answer was given. LLM calls
+                retry, fall back to a backup model, and degrade gracefully, so
+                a provider outage degrades the answer, never the API.
+              </p>
+              <p class="meta" data-i18n="obsMeta">
+                Measured, not assumed: an evaluation harness (hit rate, MRR,
+                precision@k) gates regressions in CI, and the cross-encoder
+                re-ranker lifted MRR@4 to 1.0. Swapping the LLM is one
+                environment variable across 6 providers.
+              </p>
+              <p class="meta">
+                LangGraph · FastAPI · FAISS · BM25 + RRF · sentence-transformers · MCP · Docker · AWS Lambda (SAM) · GitHub Actions
+              </p>
+              <div class="featured-actions">
+                <a href="https://github.com/ronwsv/observable-rag" target="_blank" rel="noreferrer" data-i18n="viewRepo">View repository</a>
+              </div>
+            </div>
+            <ul class="featured-stats" data-i18n-aria="obsStatsAria" aria-label="Project indicators">
+              <li><strong>45</strong><span data-i18n="obsStatTests">Offline tests</span></li>
+              <li><strong>6</strong><span data-i18n="obsStatLlm">LLM providers</span></li>
+              <li><strong>1.0</strong><span data-i18n="obsStatMrr">MRR@4 with re-rank</span></li>
+            </ul>
+          </article>
+
+          <article class="featured-project">
+            <div>
               <p class="tag" data-i18n="rTag">Featured project · Private code</p>
               <h4 data-i18n="rH4">Performance review with AI-assisted feedback</h4>
               <p data-i18n="rP1">
@@ -580,20 +619,6 @@
           </article>
 
           <div class="projects-grid">
-            <article class="project-card">
-              <p class="tag" data-i18n="obsTag">Shipped · Public on GitHub · CI/CD</p>
-              <h4>observable-rag</h4>
-              <p data-i18n="obsP">
-                A production-grade, provider-agnostic RAG service built end to
-                end: an evaluation harness (hit rate, MRR, faithfulness),
-                per-request observability (latency, tokens, cost), and an agentic
-                retrieve/direct router — with a test suite and CI/CD publishing a
-                Docker image.
-              </p>
-              <p class="meta">FastAPI · FAISS · Embeddings · OpenAI · Anthropic · Bedrock · LangChain</p>
-              <a href="https://github.com/ronwsv/observable-rag" target="_blank" rel="noreferrer" data-i18n="viewRepo">View repository</a>
-            </article>
-
             <article class="project-card">
               <p class="tag" data-i18n="inProgressGithub">In progress · Public on GitHub</p>
               <h4>Rbot_RAG</h4>

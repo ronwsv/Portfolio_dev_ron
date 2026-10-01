@@ -106,8 +106,15 @@ const PT = {
   bStatSec: 'Testes de segurança',
   bStatSvc: 'Serviços',
 
-  obsTag: 'Entregue · GitHub público · CI/CD',
-  obsP: 'Serviço de RAG de produção, provider-agnóstico, construído do zero: harness de avaliação (hit rate, MRR, faithfulness), observabilidade por requisição (latência, tokens, custo) e um router agêntico (buscar vs. responder direto) — com suíte de testes e CI/CD publicando imagem Docker.',
+  obsTag: 'Projeto em destaque · Código público · CI/CD',
+  obsH4: 'Observable RAG · Um serviço de RAG de produção desenhado como arquitetura, não como demo',
+  obsP1: 'Uma máquina de estados LangGraph orquestra cada requisição: um guard de entrada bloqueia prompt injection antes de qualquer chamada a modelo, um router decide entre buscar ou responder direto com um modelo mais barato, a busca híbrida funde FAISS e BM25 por RRF, e um guard de saída recusa qualquer resposta que cite um chunk que não foi recuperado.',
+  obsP2: 'Toda requisição gera um trace estruturado — rota, latência por etapa, tokens, custo por chamada, versão do prompt e flags de guardrail — para reconstruir por que uma resposta foi dada. As chamadas ao LLM fazem retry, caem para um modelo reserva e degradam com elegância: uma queda do provedor degrada a resposta, nunca a API.',
+  obsMeta: 'Medido, não suposto: um harness de avaliação (hit rate, MRR, precision@k) barra regressões no CI, e o re-ranking com cross-encoder levou o MRR@4 a 1.0. Trocar de LLM é uma variável de ambiente entre 6 provedores.',
+  obsStatsAria: 'Indicadores do projeto',
+  obsStatTests: 'Testes offline',
+  obsStatLlm: 'Provedores de LLM',
+  obsStatMrr: 'MRR@4 com re-rank',
 
   inProgressGithub: 'Em andamento · GitHub público',
   c1P: 'Chatbot com RAG para respostas contextualizadas com foco em cenários de atendimento e suporte.',
