@@ -1,16 +1,33 @@
-const reveals = document.querySelectorAll('.reveal');
+const reveals = document.querySelectorAll('.reveal, .featured-project, .project-card, .timeline-item');
 const menuButton = document.querySelector('#menuToggle');
 const sidebar = document.querySelector('#sidebar');
 const portrait = document.querySelector('.portrait');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Indice de cada filho para a cascata via CSS (--i)
+document.querySelectorAll('.profile-card, .hero-panel, .chips').forEach((group) => {
+  Array.from(group.children).forEach((child, i) => child.style.setProperty('--i', i));
+});
 
 const observer = new IntersectionObserver(
   (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show');
-        observer.unobserve(entry.target);
-      }
-    });
+    // O atraso conta so dentro do lote que entrou junto (ex.: dois cards lado
+    // a lado), em vez da posicao na pagina inteira, que daria segundos de
+    // espera para o que esta no fim.
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .forEach((entry, i) => {
+        const el = entry.target;
+        el.style.transitionDelay = `${i * 90}ms`;
+        el.classList.add('show');
+        observer.unobserve(el);
+        // Depois de entrar, o atraso sairia tambem no hover do card
+        el.addEventListener('transitionend', function clear(event) {
+          if (event.target !== el) return;
+          el.style.transitionDelay = '';
+          el.removeEventListener('transitionend', clear);
+        });
+      });
   },
   // threshold em fracao nao serve aqui: o painel de projetos passa de 3000px e
   // nunca chega a 20% visivel em telas baixas, ficando preso em opacity 0.
@@ -19,10 +36,85 @@ const observer = new IntersectionObserver(
   { threshold: 0, rootMargin: '0px 0px -80px 0px' }
 );
 
-reveals.forEach((item, index) => {
-  item.style.transitionDelay = `${index * 60}ms`;
-  observer.observe(item);
+reveals.forEach((item) => observer.observe(item));
+
+/* ---------- Navegacao: secao atual ---------- */
+
+// Faixa no meio da tela (30% a 70%); entre as secoes que tocam a faixa, vale
+// a ultima na ordem do documento, assim o Contato curto do fim tambem acende.
+const navLinks = new Map(
+  Array.from(document.querySelectorAll('.side-nav a')).map((link) => [link.hash.slice(1), link])
+);
+const visibleSections = new Set();
+
+const spy = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visibleSections.add(entry.target.id);
+      else visibleSections.delete(entry.target.id);
+    });
+    const current = Array.from(navLinks.keys()).filter((id) => visibleSections.has(id)).pop();
+    if (!current) return;
+    navLinks.forEach((link, id) => {
+      if (id === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  },
+  { rootMargin: '-30% 0px -30% 0px' }
+);
+
+navLinks.forEach((_, id) => {
+  const section = document.getElementById(id);
+  if (section) spy.observe(section);
 });
+
+/* ---------- Spotlight nos cards ---------- */
+
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.featured-project, .project-card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    });
+  });
+}
+
+/* ---------- Contagem dos indicadores ---------- */
+
+// O HTML ja traz o numero final (sem JS ou com movimento reduzido, fica ele).
+// Mantem casas decimais e sufixo: "1.0" conta em 0.0..1.0 e "100%" fica com %.
+function countUp(el) {
+  const match = el.textContent.trim().match(/^(\d+(?:\.(\d+))?)(.*)$/);
+  if (!match) return;
+  const target = parseFloat(match[1]);
+  const decimals = match[2]?.length ?? 0;
+  const suffix = match[3];
+  const duration = 1400;
+  const start = performance.now();
+
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 4);
+    el.textContent = (target * eased).toFixed(decimals) + suffix;
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+if (!reduceMotion) {
+  const statsObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('strong').forEach(countUp);
+        statsObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.6 }
+  );
+  document.querySelectorAll('.featured-stats').forEach((stats) => statsObserver.observe(stats));
+}
 
 if (menuButton && sidebar) {
   menuButton.addEventListener('click', () => {
@@ -79,7 +171,15 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
       dot.setAttribute('aria-current', i === index ? 'true' : 'false');
     });
 
-    if (caption) caption.textContent = slides[index].dataset.caption ?? '';
+    if (caption) {
+      caption.textContent = slides[index].dataset.caption ?? '';
+      if (!reduceMotion) {
+        caption.animate(
+          [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        );
+      }
+    }
     if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
   }
 
