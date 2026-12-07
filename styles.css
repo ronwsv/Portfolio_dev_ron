@@ -746,6 +746,19 @@ h6 {
   border: 0;
 }
 
+/* Dois videos lado a lado na linha inteira do card; empilham em telas menores */
+.video-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.video-pair .gallery {
+  grid-column: auto;
+  margin: 0;
+}
+
 /* Todas as capturas tem a mesma proporcao (~2:1), entao a moldura fixa evita
    que a altura pule ao trocar de imagem antes do lazy-load terminar. */
 .gallery-track {
@@ -1133,6 +1146,10 @@ h6 {
   }
 
   .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-pair {
     grid-template-columns: 1fr;
   }
 }
