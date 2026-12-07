@@ -724,6 +724,58 @@
             </ul>
           </article>
 
+          <article class="featured-project">
+            <div>
+              <p class="tag" data-i18n="pcTag">Featured project · Private code · In production</p>
+              <h4 data-i18n="cbH4">Automated bank reconciliation · Accounting records vs. bank statements</h4>
+              <p data-i18n="cbP1">
+                Every month the accounting team compared each condo's
+                statement of accounts with PDF bank statements from several
+                banks and formats, worked out each investment's yield by hand
+                and posted it to the accounting system: slow, repetitive and
+                error-prone, with real money in every entry. I designed and
+                built the replacement on my own: each condo
+                goes through 4 steps, each one unlocking the next: collect the
+                ledger data and read the statements from Google Drive; log the
+                discrepancies that need a human decision (on purpose, they are
+                never auto-resolved); compute and post the yield; and
+                reprocess, comparing side by side with the frozen first step
+                until the difference closes at zero.
+              </p>
+              <p data-i18n="cbP2">
+                A dedicated Python service has one extractor per statement
+                layout (Bradesco, Itaú, investment funds, checking accounts,
+                consolidated statements), detects the file type on its own and
+                falls back to OCR when a PDF has no text. A finished step
+                becomes an immutable snapshot that can only be replaced by an
+                explicit action that discards whatever depended on it, so
+                every financial operation can be traced. The legacy accounting
+                system is read and written over plain SOAP.
+              </p>
+              <p class="meta" data-i18n="cbMeta">
+                An orchestrator runs the steps by itself and only calls a
+                person when something needs a decision, such as a failed
+                collection, ambiguous accounts or a closed accounting period.
+                Sign-in goes through the corporate SSO and survives provider
+                outages; new users wait for an admin's approval, and access is
+                denied by default if the access list can't be read. Each
+                reconciliation is a versioned JSON file, backward compatible
+                across format versions.
+              </p>
+              <p class="meta">
+                SvelteKit · Svelte 5 · TypeScript · Tailwind CSS · Python · FastAPI · pdfplumber · OCR · SOAP · Google Drive API · Docker · nginx
+              </p>
+              <div class="featured-actions">
+                <a href="#contact" data-i18n="reqDetails">Request technical details</a>
+              </div>
+            </div>
+            <ul class="featured-stats" data-i18n-aria="zStatsAria" aria-label="Project indicators">
+              <li><strong>4</strong><span data-i18n="cbStatSteps">Gated steps</span></li>
+              <li><strong>5</strong><span data-i18n="cbStatLayouts">Statement layouts</span></li>
+              <li><strong>0</strong><span data-i18n="cbStatDiff">Target difference</span></li>
+            </ul>
+          </article>
+
           <div class="projects-grid">
             <article class="project-card">
               <p class="tag" data-i18n="inProgressGithub">In progress · Public on GitHub</p>

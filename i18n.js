@@ -129,6 +129,13 @@ const PT = {
   itrStatSso: 'Login único',
   itrStatLogin: 'Formas de entrar',
   itrStatRoles: 'Perfis de acesso',
+  cbH4: 'Conciliação bancária automatizada · Contabilidade × extratos bancários',
+  cbP1: 'Todo mês a contabilidade comparava a prestação de contas de cada condomínio com extratos bancários em PDF de vários bancos e formatos, calculava à mão o rendimento de cada aplicação e lançava no sistema contábil: lento, repetitivo e sujeito a erro, com dinheiro real em cada lançamento. Projetei e desenvolvi sozinho o sistema que substituiu isso: cada condomínio passa por 4 etapas, cada uma liberando a próxima: coleta dos dados contábeis e leitura dos extratos no Google Drive; registro das divergências que exigem decisão humana (de propósito, nunca são resolvidas sozinhas); apuração e lançamento do rendimento; e reprocessamento, comparando lado a lado com a primeira etapa congelada até a diferença fechar em zero.',
+  cbP2: 'Um serviço Python dedicado tem um extrator por layout de extrato (Bradesco, Itaú, fundos de investimento, conta corrente, extratos unificados), detecta sozinho o tipo de arquivo e cai para OCR quando o PDF não tem texto. Uma etapa concluída vira um snapshot imutável, que só pode ser substituído por uma ação explícita que descarta o que dependia dele, então toda operação financeira fica rastreável. O sistema contábil legado é lido e escrito via SOAP puro.',
+  cbMeta: 'Um orquestrador executa as etapas sozinho e só chama uma pessoa quando algo exige decisão, como falha de coleta, contas ambíguas ou período contábil fechado. O login é pelo SSO corporativo e aguenta queda do provedor; usuários novos esperam a aprovação de um administrador, e o acesso é bloqueado por padrão se a lista de acessos não puder ser lida. Cada conciliação é um arquivo JSON versionado, compatível entre versões do formato.',
+  cbStatSteps: 'Etapas encadeadas',
+  cbStatLayouts: 'Layouts de extrato',
+  cbStatDiff: 'Diferença esperada',
 
   obsTag: 'Projeto em destaque · Código público · CI/CD',
   obsH4: 'Observable RAG · Um serviço de RAG de produção desenhado como arquitetura, não como demo',
