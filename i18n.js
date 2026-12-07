@@ -39,6 +39,7 @@ const PT = {
   pcStatDocs: 'Docs lidos em 20 dias',
   pcStatCost: 'Corte no custo de IA',
   pcStatCode: 'Decidido por código',
+  pcVideoCap: 'O sistema funcionando',
 
   zTag: 'Primeira versão (v1) · Substituída pela v2 em nov/2026',
   zH4: 'Notebook Zang (v1) · Orquestração inteligente de análise contábil',

@@ -739,6 +739,13 @@ h6 {
   background: var(--surface);
 }
 
+.gallery-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
 /* Todas as capturas tem a mesma proporcao (~2:1), entao a moldura fixa evita
    que a altura pule ao trocar de imagem antes do lazy-load terminar. */
 .gallery-track {
