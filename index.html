@@ -148,8 +148,63 @@
 
           <article class="featured-project">
             <div>
-              <p class="tag" data-i18n="zTag">Featured project</p>
-              <h4 data-i18n="zH4">Notebook Zang · Intelligent orchestration for accounting analysis</h4>
+              <p class="tag" data-i18n="pcTag">Featured project · Private code · In production</p>
+              <h4 data-i18n="pcH4">Prestação de Contas v2 · Expense-folder audit, rebuilt for trust</h4>
+              <p data-i18n="pcP1">
+                The second version of the system that checks, entry by entry,
+                whether every condo expense has the right documents (invoice,
+                receipt, tax forms) and whether the amounts match. A worker
+                reads the documents from the legacy ERP overnight, so the
+                team's analysis runs on what's already been read: 2 s instead
+                of 113 s querying the ERP live. The accounting team now checks
+                each day's payments the next morning instead of chasing a
+                backlog.
+              </p>
+              <p data-i18n="pcP2">
+                The core change: documents are read by their content, and AI
+                only steps in where the rules can't decide. The accounting
+                team's own checklist runs first, as code; a cheap classifier
+                answers closed questions; a stronger model breaks ties below a
+                measured threshold, in a fixed JSON schema. Whatever is still
+                uncertain becomes "undetermined" and goes to a person.
+              </p>
+              <p class="meta" data-i18n="pcDiffHead">What changed from v1 (Notebook Zang, below):</p>
+              <ul class="impact-list">
+                <li data-i18n-html="pcD1"><strong>Same answer every run:</strong> 24% of verdicts used to change between runs; now 95% of decisions come from code.</li>
+                <li data-i18n-html="pcD2"><strong>Reading:</strong> one paid AI call per scanned page, and 53% of scanned PDFs ended up with no text; now local OCR, native PDF text and barcodes, read once and stored.</li>
+                <li data-i18n-html="pcD3"><strong>Document type:</strong> guessed from the attachment name, so an "FGTS…" entry made any file look like an FGTS form; now 32 page types recognized by phrases in the document itself.</li>
+                <li data-i18n-html="pcD4"><strong>No false accusations:</strong> 8 of 10 "approved" telephony entries were wrong, and API errors showed up as discrepancies; now it only approves with the right page, and anything unclear is "undetermined".</li>
+                <li data-i18n-html="pcD5"><strong>Cost:</strong> US$ 1.10–1.60 per folder, and up to R$ 600 in a single day; now US$ 0.017 per folder.</li>
+                <li data-i18n-html="pcD6"><strong>Code:</strong> 24.1k lines and no automated tests; now 11k lines and 360+ tests.</li>
+              </ul>
+              <p class="meta" data-i18n="pcMeta">
+                Validated on 31 real folders before rollout, with the accounting
+                team checking the flagged items against reality over several
+                rounds while I refined the rules: pending items
+                dropped from 1,218 to 854 (−30%), and the new rules caught real
+                errors that used to slip through, like swapped service invoices
+                and late ISS payments. Each finding lands in an analyst's queue
+                by portfolio, and personal data (CPF) is masked before any AI
+                call.
+              </p>
+              <p class="meta">
+                Python · Flask · SQLite · PyMuPDF · RapidOCR · zxing · Claude Sonnet · Docker · AWS
+              </p>
+              <div class="featured-actions">
+                <a href="#contact" data-i18n="reqDetails">Request technical details</a>
+              </div>
+            </div>
+            <ul class="featured-stats" data-i18n-aria="zStatsAria" aria-label="Project indicators">
+              <li><strong>72k+</strong><span data-i18n="pcStatDocs">Docs read in 20 days</span></li>
+              <li><strong>98%</strong><span data-i18n="pcStatCost">AI cost cut</span></li>
+              <li><strong>95%</strong><span data-i18n="pcStatCode">Decided by code</span></li>
+            </ul>
+          </article>
+
+          <article class="featured-project">
+            <div>
+              <p class="tag" data-i18n="zTag">First version (v1) · Replaced by v2 in Nov 2026</p>
+              <h4 data-i18n="zH4">Notebook Zang (v1) · Intelligent orchestration for accounting analysis</h4>
               <p data-i18n="zP1">
                 A platform for tracking runs, discrepancies, and pending items
                 across accounting modules, built for team productivity and
@@ -160,6 +215,11 @@
                 consolidates discrepancies and missing items into a single
                 dashboard, so the team tackles what's actually blocking the
                 month first.
+              </p>
+              <p class="meta" data-i18n="zV1">
+                v1 proved the workflow with the team. v2 kept what worked,
+                including the skills format (it imports v1's skills), and
+                rebuilt how documents are read and how decisions are made.
               </p>
               <div class="featured-actions">
                 <a href="https://claude.ai/code/artifact/df6c55f7-b7b1-4235-9847-c249e885905e" target="_blank" rel="noreferrer" data-i18n="viewArtifact">View artifact</a>
@@ -619,6 +679,51 @@
             </ul>
           </article>
 
+          <article class="featured-project">
+            <div>
+              <p class="tag" data-i18n="pcTag">Featured project · Private code · In production</p>
+              <h4 data-i18n="itrH4">Corporate intranet · One entry point for every internal system</h4>
+              <p data-i18n="itrP1">
+                Designed and built on my own: an internal portal for a
+                company that manages 200+ condos:
+                documents, directories and HR tools in one place, plus a
+                catalog of the company's internal systems with single sign-on.
+                Employee data comes from the internal API I built, so nothing
+                is duplicated.
+              </p>
+              <p data-i18n="itrP2">
+                Two ways to sign in, email and password or Google limited to
+                the company domain, end in the same encrypted session (JWE in
+                an httpOnly cookie). A server hook decrypts it on every
+                request, refreshes the API token before it expires and guards
+                every signed-in route; secrets and authenticated calls stay in
+                server-only modules. Menus and tools appear according to the
+                user's role.
+              </p>
+              <p class="meta" data-i18n="itrMeta">
+                Modules: the systems portal, with SSO through one-time tickets
+                (each system still checks its own access); a work-schedule
+                builder for HR; a legal library with a built-in PDF reader and
+                signed links; and directories for condos, phone extensions and
+                the org chart. Every push runs the tests and deploys. In
+                design: a single onboarding and offboarding checklist across
+                departments, with offboarding generated from the employee's
+                actual onboarding.
+              </p>
+              <p class="meta">
+                SvelteKit · Svelte 5 · TypeScript · Tailwind CSS · jose (JWE) · Google OAuth · pdf.js · Node · CI/CD
+              </p>
+              <div class="featured-actions">
+                <a href="#contact" data-i18n="reqDetails">Request technical details</a>
+              </div>
+            </div>
+            <ul class="featured-stats" data-i18n-aria="zStatsAria" aria-label="Project indicators">
+              <li><strong>1</strong><span data-i18n="itrStatSso">Single sign-on</span></li>
+              <li><strong>2</strong><span data-i18n="itrStatLogin">Sign-in methods</span></li>
+              <li><strong>5</strong><span data-i18n="itrStatRoles">Access roles</span></li>
+            </ul>
+          </article>
+
           <div class="projects-grid">
             <article class="project-card">
               <p class="tag" data-i18n="inProgressGithub">In progress · Public on GitHub</p>
@@ -707,12 +812,14 @@
             <article class="timeline-item">
               <p class="time" data-i18n="xp1Time">2024 - Present</p>
               <h4>Zangari Administradora</h4>
-              <p class="meta">AI Engineer · Software Developer</p>
+              <p class="meta">AI Engineer · Full Stack Developer</p>
               <p data-i18n="xp1P">
-                Building production AI systems for the accounting team — LLM/RAG
-                services, a document-analysis pipeline on Google Vertex AI, a
-                predictive classification model, and automation — with Python,
-                FastAPI and AWS.
+                Building and maintaining 15+ production systems, with and
+                without AI, for a company that manages 200+ condos: LLM/RAG
+                services, document-audit pipelines that combine several
+                models, an internal API with 100+ endpoints used by almost
+                every company system, and automation, with Python, Flask,
+                Django, Docker and AWS.
               </p>
             </article>
 
@@ -724,6 +831,20 @@
                 Evolving the site and landing pages with a focus on
                 performance, acquisition, and campaign analysis tied to
                 business goals.
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <p class="time">2009 - 2021</p>
+              <h4 data-i18n="xp3H4">IT infrastructure · Military service and networks</h4>
+              <p class="meta" data-i18n="xp3Meta">Soldier, then sergeant (2009–2017) · Networks (2017–2021)</p>
+              <p data-i18n="xp3P">
+                Eight years in the military working with electronics,
+                telephony, networks, computer maintenance, Linux servers, and
+                Oracle and Access databases, plus IT procurement. Led the
+                support and telephony team and migrated analog telephony to an
+                E1 trunk. Then worked with networks until moving into
+                development in 2021.
               </p>
             </article>
           </div>
